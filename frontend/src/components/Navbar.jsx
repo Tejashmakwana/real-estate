@@ -10,7 +10,7 @@ const Navbar = () => {
 
   const navLinks = [
     { name: 'Projects', path: '/projects' },
-    { name: 'About Us', path: '/about' },
+    { name: 'About', path: '/about' },
     {
       name: 'Ecosystem',
       path: '/ecosystem',
@@ -22,7 +22,6 @@ const Navbar = () => {
       ]
     },
     { name: 'Territory', path: '/territory' },
-    { name: 'Careers', path: '/career' },
     { name: 'Blog', path: '/blog' },
     { name: 'Contact', path: '/contact' }
   ];
@@ -30,20 +29,20 @@ const Navbar = () => {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <nav className="bg-white shadow-sm sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav className="bg-white/80 backdrop-blur-md border-b border-gray-200/50 sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center">
+          <Link to="/" className="flex items-center group">
             <img
               src="https://shivalikgroup.com/main_banner_logo.svg"
               alt="Shivalik Group"
-              className="h-12 w-auto"
+              className="h-10 w-auto transition-transform group-hover:scale-105"
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-1">
             {navLinks.map((link) => (
               <div
                 key={link.name}
@@ -54,20 +53,20 @@ const Navbar = () => {
                 {link.dropdown ? (
                   <>
                     <button
-                      className={`flex items-center text-sm font-medium transition-colors hover:text-primary ${
-                        isActive(link.path) ? 'text-primary' : 'text-gray-700'
+                      className={`px-4 py-2 rounded-lg text-sm font-medium transition-all hover:bg-accent ${
+                        isActive(link.path) ? 'text-primary bg-accent' : 'text-gray-700'
                       }`}
                     >
                       {link.name}
-                      <ChevronDown className="ml-1 h-4 w-4" />
+                      <ChevronDown className="ml-1 h-3 w-3 inline" />
                     </button>
                     {activeDropdown === link.name && (
-                      <div className="absolute top-full left-0 mt-2 w-48 bg-white shadow-lg rounded-md py-2">
+                      <div className="absolute top-full left-0 mt-2 w-48 bg-white shadow-lg rounded-xl border border-gray-200/50 py-2 animate-in fade-in slide-in-from-top-2">
                         {link.dropdown.map((item) => (
                           <Link
                             key={item.name}
                             to={item.path}
-                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                            className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-accent transition-colors"
                           >
                             {item.name}
                           </Link>
@@ -78,8 +77,8 @@ const Navbar = () => {
                 ) : (
                   <Link
                     to={link.path}
-                    className={`text-sm font-medium transition-colors hover:text-primary ${
-                      isActive(link.path) ? 'text-primary' : 'text-gray-700'
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-all hover:bg-accent ${
+                      isActive(link.path) ? 'text-primary bg-accent' : 'text-gray-700'
                     }`}
                   >
                     {link.name}
@@ -91,15 +90,15 @@ const Navbar = () => {
 
           {/* CTA Button */}
           <div className="hidden lg:block">
-            <Button asChild>
-              <Link to="/contact">Get in Touch</Link>
+            <Button asChild className="rounded-full shadow-sm hover:shadow-md transition-shadow">
+              <Link to="/contact">Get Started</Link>
             </Button>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100"
+            className="lg:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors"
           >
             {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -107,7 +106,7 @@ const Navbar = () => {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="lg:hidden py-4 space-y-2">
+          <div className="lg:hidden py-4 space-y-1 border-t border-gray-200/50">
             {navLinks.map((link) => (
               <div key={link.name}>
                 {link.dropdown ? (
@@ -118,7 +117,7 @@ const Navbar = () => {
                           activeDropdown === link.name ? null : link.name
                         )
                       }
-                      className="w-full text-left px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-md flex items-center justify-between"
+                      className="w-full text-left px-4 py-3 text-sm font-medium text-gray-700 hover:bg-accent rounded-lg flex items-center justify-between transition-colors"
                     >
                       {link.name}
                       <ChevronDown
@@ -128,13 +127,13 @@ const Navbar = () => {
                       />
                     </button>
                     {activeDropdown === link.name && (
-                      <div className="ml-4 mt-2 space-y-2">
+                      <div className="ml-4 mt-1 space-y-1">
                         {link.dropdown.map((item) => (
                           <Link
                             key={item.name}
                             to={item.path}
                             onClick={() => setIsOpen(false)}
-                            className="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-md"
+                            className="block px-4 py-2.5 text-sm text-gray-600 hover:bg-accent rounded-lg transition-colors"
                           >
                             {item.name}
                           </Link>
@@ -146,10 +145,10 @@ const Navbar = () => {
                   <Link
                     to={link.path}
                     onClick={() => setIsOpen(false)}
-                    className={`block px-4 py-2 text-sm font-medium rounded-md ${
+                    className={`block px-4 py-3 text-sm font-medium rounded-lg transition-colors ${
                       isActive(link.path)
-                        ? 'bg-gray-100 text-primary'
-                        : 'text-gray-700 hover:bg-gray-100'
+                        ? 'bg-accent text-primary'
+                        : 'text-gray-700 hover:bg-accent'
                     }`}
                   >
                     {link.name}
@@ -158,9 +157,9 @@ const Navbar = () => {
               </div>
             ))}
             <div className="px-4 pt-4">
-              <Button asChild className="w-full">
+              <Button asChild className="w-full rounded-full">
                 <Link to="/contact" onClick={() => setIsOpen(false)}>
-                  Get in Touch
+                  Get Started
                 </Link>
               </Button>
             </div>
